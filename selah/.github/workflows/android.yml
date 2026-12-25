@@ -1,0 +1,33 @@
+# Builds the Android app and puts it on your site. GitHub > Actions > Android app > Run workflow.
+# First add two repository secrets (Settings > Secrets and variables > Actions):
+#   SELAH_KEYSTORE_BASE64     the contents of selah.keystore, encoded with: base64 -w0 selah.keystore
+#   SELAH_KEYSTORE_PASSWORD   the password in password.txt
+name: Android app
+on:
+  workflow_dispatch:
+    inputs:
+      site: { description: 'Your live address, such as https://selah.vercel.app', required: true }
+permissions: { contents: write }
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 17 }
+      - run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "build-tools;36.0.0" "platforms;android-36" > /dev/null
+      - run: npm ci
+      - name: Build
+        env:
+          SITE: ${{ inputs.site }}
+          KEY: ${{ secrets.SELAH_KEYSTORE_BASE64 }}
+          SELAH_KEYSTORE_PASSWORD: ${{ secrets.SELAH_KEYSTORE_PASSWORD }}
+        run: |
+          echo "$KEY" | base64 -d > "$RUNNER_TEMP/selah.keystore"
+          SELAH_KEYSTORE="$RUNNER_TEMP/selah.keystore" bash android/build.sh "$SITE"
+      - name: Put it on the site
+        run: |
+          git config user.name "Selah" && git config user.email "actions@users.noreply.github.com"
+          git add public/app/selah.apk && git commit -m "Android app" && git push

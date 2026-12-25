@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en" data-app="android" data-intro-seen="1">
+<head>
+<meta charset="utf-8">
+<title>Selah</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>
+(function(){var d=document.documentElement,m=matchMedia('(prefers-color-scheme: dark)');function saved(){try{return localStorage.getItem('selah:theme')}catch(e){return null}}
+function tone(){d.dataset.tone=saved()||(d.dataset.theme==='dark'||(!d.dataset.theme&&m.matches)?'night':'day')}tone();new MutationObserver(tone).observe(d,{attributes:true,attributeFilter:['data-theme']});m.addEventListener('change',tone);
+try{var l=localStorage;if(l.getItem('selah:introSeen')==='2'||matchMedia('(prefers-reduced-motion: reduce)').matches)d.dataset.introSeen='1';var s=JSON.parse(l.getItem('selah:prefs')||'{}');if(s.size)d.style.setProperty('--reader-size',s.size+'px')}catch(e){d.dataset.introSeen='1'}})()
+</script>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div id="phone"><div id="screen"><div id="root"><div style="min-height:100%;display:grid;place-content:center;justify-items:center;gap:14px;font:600 34px system-ui,sans-serif;color:#7B1424;padding-top:30vh"><svg width="96" height="96" viewBox="60 60 440 440" aria-hidden="true"><circle cx="280" cy="280" r="220" fill="#F5C638"/><path d="M253 55H307L294 248H266ZM266 248H294L311 506H249ZM130 194 280 212 430 194V246L280 228 130 246Z" fill="#7B1424"/></svg>Selah</div></div></div></div>
+<script>document.getElementById("screen").addEventListener("scroll",function(e){document.documentElement.toggleAttribute("data-scrolled",e.target.scrollTop>400)},{passive:true});window.scrollTo=function(a,b){var s=document.getElementById("screen");typeof a==="object"?s.scrollTo(a):s.scrollTo(a,b)}</script>
+<script type="module" src="app.js"></script>
+</body>
+</html>
