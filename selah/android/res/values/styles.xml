@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <color name="ground">#FFFFFF</color>
+  <color name="gold">#F5C638</color>
+  <color name="red">#7B1424</color>
+  <bool name="light">true</bool>
+  <string name="ch_remind">Prayer reminders</string>
+  <string name="ch_play">Now playing</string>
+  <style name="Selah" parent="@android:style/Theme.Material.Light.NoActionBar">
+    <item name="android:windowBackground">@color/gold</item>
+    <item name="android:statusBarColor">@android:color/transparent</item>
+    <item name="android:navigationBarColor">@android:color/transparent</item>
+    <item name="android:windowLightStatusBar">true</item>
+    <item name="android:colorAccent">@color/red</item>
+  </style>
+</resources>
