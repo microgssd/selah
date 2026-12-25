@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en" data-app="preview">
+<head>
+<meta charset="utf-8">
+<title>Selah app</title>
+<link rel="artifact-thumbnail" href="thumb.png">
+<meta name="claude:search" content="The Selah app for Android, to click through: welcome, sign in, Today, the Bible, prayer times, recorded prayers in two voices, journeys, sleep, Selah AI, progress, member benefits and saved recordings.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+(function(){var d=document.documentElement,m=matchMedia('(prefers-color-scheme: dark)');function saved(){try{return localStorage.getItem('selah:theme')}catch(e){return null}}
+function tone(){d.dataset.tone=saved()||(d.dataset.theme==='dark'||(!d.dataset.theme&&m.matches)?'night':'day')}tone();new MutationObserver(tone).observe(d,{attributes:true,attributeFilter:['data-theme']});m.addEventListener('change',tone);
+try{var l=localStorage;if(l.getItem('selah:introSeen')==='2'||matchMedia('(prefers-reduced-motion: reduce)').matches)d.dataset.introSeen='1';var s=JSON.parse(l.getItem('selah:prefs')||'{}');if(s.size)d.style.setProperty('--reader-size',s.size+'px')}catch(e){d.dataset.introSeen='1'}})()
+</script>
+<link rel="stylesheet" href="app.css">
+</head>
+<body class="stage">
+<nav id="tour" aria-label="Every screen in the app">
+<p class="tour-t">Selah for Android</p>
+<div class="tour-sw" role="group" aria-label="See the app as"><button type="button" data-as="0">Free visitor</button><button type="button" data-as="1">Member</button></div>
+<section><h2>Start</h2><a href="#welcome" data-go>Welcome</a><a href="#login" data-go>Sign in</a><a href="#home" data-go>Today</a></section><section><h2>Bible</h2><a href="#read" data-go>All 66 books</a><a href="#read--john--3" data-go>Reading a chapter</a><a href="#plans" data-go>Reading plans</a><a href="#memorize" data-go>Memorize</a><a href="#stories" data-go>Stories</a><a href="#stories--prodigal-son" data-go>A story</a><a href="#names" data-go>Names of God</a></section><section><h2>Pray</h2><a href="#prayer" data-go>Prayer times</a><a href="#prayer--evening" data-go>A prayer service</a><a href="#prayers" data-go>Prayers</a><a href="#prayers--lords-prayer" data-go>A prayer</a><a href="#journeys" data-go>Journeys</a><a href="#journeys--first-steps" data-go>A journey</a><a href="#sleep" data-go>Sleep</a><a href="#reminders" data-go>Reminders</a><a href="#journal" data-go>Prayer list</a><a href="#listen" data-go>Listen</a></section><section><h2>Grow</h2><a href="#explore" data-go>Explore</a><a href="#today" data-go>The Daily Five</a><a href="#walk" data-go>Daily walk</a><a href="#quiz" data-go>Quiz</a><a href="#ask" data-go>Selah AI</a><a href="#basics" data-go>The basics</a><a href="#calendar" data-go>Calendar</a><a href="#days" data-go>Holy days</a><a href="#days--christmas" data-go>A holy day</a><a href="#occasions" data-go>Occasions</a><a href="#practices" data-go>Practices</a><a href="#printables" data-go>Printables</a></section><section><h2>You</h2><a href="#account" data-go>My progress</a><a href="#membership" data-go>Plans</a><a href="#benefits" data-go>Member benefits</a><a href="#offline" data-go>Saved for offline</a><a href="#donate" data-go>Support Selah</a></section>
+</nav>
+<div id="bezel"><div id="phone"><div id="bar" aria-hidden="true"><span id="clock">9:41</span><svg viewBox="0 0 46 14"><path d="M0 12 14 0V12ZM20 5a9 9 0 0 1 12 0l-6 7Z" fill="currentColor"/><rect x="36" y="1" width="8" height="12" rx="2" fill="currentColor"/></svg></div><div id="screen"><div id="root"><div style="min-height:100%;display:grid;place-content:center;justify-items:center;gap:14px;font:600 34px system-ui,sans-serif;color:#7B1424;padding-top:30vh"><svg width="96" height="96" viewBox="60 60 440 440" aria-hidden="true"><circle cx="280" cy="280" r="220" fill="#F5C638"/><path d="M253 55H307L294 248H266ZM266 248H294L311 506H249ZM130 194 280 212 430 194V246L280 228 130 246Z" fill="#7B1424"/></svg>Selah</div></div></div></div></div>
+<script>document.getElementById("screen").addEventListener("scroll",function(e){document.documentElement.toggleAttribute("data-scrolled",e.target.scrollTop>400)},{passive:true});window.scrollTo=function(a,b){var s=document.getElementById("screen");typeof a==="object"?s.scrollTo(a):s.scrollTo(a,b)}</script>
+<script type="module" src="app.js"></script>
+<script type="module">
+const mark=()=>{const h=location.hash.replace('#','')||'home';document.querySelectorAll('#tour a').forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+h));document.querySelector('#tour [aria-current]')?.scrollIntoView({block:'nearest'})};
+addEventListener('hashchange',mark);mark();
+document.querySelectorAll('#tour a').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();location.hash=a.getAttribute('href')}));
+const as=()=>{let m='0';try{m=localStorage.getItem('selah:preview-member')||'0'}catch{}document.querySelectorAll('[data-as]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.as===m))};
+document.querySelectorAll('[data-as]').forEach(b=>b.addEventListener('click',()=>{dispatchEvent(new CustomEvent('selah:preview',{detail:b.dataset.as==='1'}));as()}));as();addEventListener('selah:previewed',as);
+const c=()=>{const d=new Date();document.getElementById('clock').textContent=(d.getHours()%12||12)+':'+String(d.getMinutes()).padStart(2,'0')};c();setInterval(c,10000);
+</script>
+</body>
+</html>
